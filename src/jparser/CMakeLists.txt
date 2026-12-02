@@ -23,3 +23,5 @@ target_include_directories(${UNIT_NAME} PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/..>
 )
 
+# Link with UTF8String
+target_link_libraries(jparser PRIVATE UTF8String::UTF8String)

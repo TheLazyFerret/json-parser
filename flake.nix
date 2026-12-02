@@ -11,8 +11,8 @@
   in
   {
     devShells.${system}.default = pkgs.mkShell.override {
-      #stdenv = pkgs.clangStdenv;
-      stdenv = pkgs.stdenv;
+      stdenv = pkgs.clangStdenv;
+      #stdenv = pkgs.stdenv;
     } {
       name = "cpp";
       packages = with pkgs; [

@@ -7,6 +7,16 @@ project(json_parser
   LANGUAGES CXX
 )
 
+include(FetchContent)
+
+FetchContent_Declare(
+    UTF8String
+    GIT_REPOSITORY https://github.com/TheLazyFerret/UTF8String-cpp.git
+    GIT_TAG v0.2.0
+)
+
+FetchContent_MakeAvailable(Utf8String)
+
 # Create the compile_commands.json (mostly for clangd).
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
