@@ -1,16 +1,4 @@
-# Cplusplus project template.
-Template README.
-
-## Usage
-```bash
-Example usage
-```
-
-## Building
-|dependency|note|
-|----------|----|
-|Dependency 1|_something_|
-|Dependency 2|_something_|
+# json parser
 
 ## License
 This project is under the [MIT](./LICENSE) License.

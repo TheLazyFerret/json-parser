@@ -2,10 +2,6 @@
 
 #pragma once
 
-namespace unit {
-
-class foo {};
-
-bool func() noexcept;
+namespace jparser {
 
 } // namespace unit 

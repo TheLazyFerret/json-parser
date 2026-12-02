@@ -2,10 +2,7 @@
 
 #include <iostream>
 
-#include "unit/unit.hpp"
-
 int main(/* int argc, char** argv */) {
-  std::cout << "A" << std::endl;
-  unit::func();
+  std::cout << "Hello world!" << std::endl;
   return 0;
 }

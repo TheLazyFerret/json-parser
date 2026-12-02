@@ -1,11 +1,11 @@
 # Module CMakeLists.txt
 
 # Name of the unit.
-set(UNIT_NAME unit)
+set(UNIT_NAME jparser)
 
 # Add the library.
 add_library(${UNIT_NAME} STATIC 
-  ${CMAKE_CURRENT_SOURCE_DIR}/unit.cpp
+  ${CMAKE_CURRENT_SOURCE_DIR}/jparser.cpp
 )
 
 # Compilation warnings and stuff.
