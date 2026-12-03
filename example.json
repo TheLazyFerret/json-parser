@@ -2,6 +2,9 @@
   "key1": "hello",
   "key2": 5,
   "key3": {
-    "subkey1": "good bye"
+    "subkey1": "good bye",
+    "subkey2": {
+      "subsubkey1": 10.4
+    }
   }
 }
