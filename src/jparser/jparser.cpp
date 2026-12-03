@@ -7,6 +7,7 @@
 
 #include <charconv>
 #include <cstdlib>
+#include <memory>
 #include <stdexcept>
 #include <system_error>
 #include <utility>
@@ -94,9 +95,54 @@ std::pair<JObject, size_t> json::parse_object(const UTF8String& str, size_t pos)
   if (str[pos] != L_CURLY) {
     throw std::runtime_error("Error Object does not start with '{'");
   }
-  ++pos;
-  pos = skip_whitespaces(str, pos);
+  JObject object;
   while (pos < str.size()) {
-    
+    ++pos;
+    pos = skip_whitespaces(str, pos);
+    if (str[pos] == R_CURLY) {
+      break;
+    } else if (str[pos] != STR_DEL) {
+      throw std::runtime_error("Error parsing object, did not found '\"' neither '{'");
+    }
+    // Parse key.
+    const auto key_result = parse_string(str, pos);
+    pos = key_result.second;
+    const std::string key = key_result.first.value;
+    // Parse colon.
+    ++pos;
+    pos = skip_whitespaces(str, pos);
+    if (str[pos] != COLON) {
+      throw std::runtime_error("Error parsing object, did not found ':'");
+    }
+    // Parse value.
+    ++pos;
+    pos = skip_whitespaces(str, pos);
+    if (str[pos] == STR_DEL) {
+      // Parse string.
+      const auto value_result = parse_string(str, pos);
+      pos = value_result.second;
+      std::unique_ptr<JType> value = std::make_unique<JString>(value_result.first);
+      object.properties.insert({key, std::move(value)});
+    } else if (is_number(str[pos])) {
+      // Parse number.
+      const auto value_result = parse_number(str, pos);
+      pos = value_result.second;
+      std::unique_ptr<JType> value = std::make_unique<JNumber>(value_result.first);
+      object.properties.insert({key, std::move(value)});
+    } else if (str[pos] == L_CURLY) {
+      // Parse object.
+      auto value_result = parse_object(str, pos);
+      pos = value_result.second;
+      std::unique_ptr<JType> value = std::make_unique<JObject>(std::move(value_result.first));
+      object.properties.insert({key, std::move(value)});
+    }
+    ++pos;
+    pos = skip_whitespaces(str, pos);
+    if (str[pos] == R_CURLY) {
+      break;
+    } else if (str[pos] != COMMA) {
+      throw std::runtime_error("Error parsing object, did not found '}' neither ','");
+    }
   }
+  return std::make_pair(std::move(object), pos);
 }
