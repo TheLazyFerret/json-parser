@@ -7,6 +7,7 @@
 #include <string>
 #include <string_view>
 #include <variant>
+#include <iostream>
 
 namespace json {
 
@@ -15,6 +16,7 @@ enum class JTypeEnum { String, Number, Boolean, Null, Array, Object };
 struct JType {
   virtual ~JType() noexcept = default; /// Destructor.
   virtual JTypeEnum type() const noexcept = 0;
+  virtual void print() const noexcept = 0;
 };
 
 struct JNumber : JType {
@@ -31,6 +33,15 @@ struct JNumber : JType {
 
   // Normal methods.
   inline JTypeEnum type() const noexcept override { return JTypeEnum::Number; }
+  inline void print() const noexcept override {
+    if (std::holds_alternative<long long>(value)) {
+      std::cout << std::get<long long>(value);
+    } else if (std::holds_alternative<double>(value)) {
+      std::cout << std::get<double>(value);
+    } else {
+      std::cout << "ERROR";
+    }
+  }
 
   // Attributes.
   std::variant<long long, double> value;
@@ -49,6 +60,9 @@ struct JString : JType {
 
   // Normal methods.
   inline JTypeEnum type() const noexcept override { return JTypeEnum::String; }
+  inline void print() const noexcept override {
+    std::cout << '"' << value << '"';
+  }
 
   // Attributes.
   std::string value;
@@ -65,6 +79,18 @@ struct JObject : JType {
   ~JObject() noexcept override = default; /// Destructor.
   // Normal methods.
   inline JTypeEnum type() const noexcept override { return JTypeEnum::Object; }
+  inline void print() const noexcept override {
+    std::cout << "{ ";
+    for (auto iter = properties.begin(); iter != properties.end(); ++iter) {
+      std::cout << iter->first;
+      std::cout << ": ";
+      iter->second->print();
+      if (std::next(iter) != properties.end()) {
+        std::cout << ", ";
+      }
+    }
+    std::cout << " }";
+  }
 
   // Attributes.
   std::map<std::string, std::unique_ptr<JType>> properties;
