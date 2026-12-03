@@ -23,7 +23,9 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 # Set the c++ version of the project.
 set(CPP_VERSION cxx_std_20)
 
+# Add the submodules CMakeLists.txt
 add_subdirectory(src/jparser)
+add_subdirectory(src/jtypes)
 
 # Main executable of the program.
 add_executable(${PROJECT_NAME} src/main.cpp)

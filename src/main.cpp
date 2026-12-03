@@ -8,6 +8,7 @@
 #include <fstream>
 
 #include "jparser/jparser.hpp"
+#include "utf8_string.hpp"
 
 std::string read_sequence(const std::string file) {
   std::ifstream filein(file);
@@ -19,6 +20,7 @@ std::string read_sequence(const std::string file) {
 
 int main(/* int argc, char** argv */) {
   const auto str = read_sequence("example.json");
-  jparser::parse_root(str);
+  const utf8_string::UTF8String str8(str);
+  json::parse_object(str8, 0);
   return 0;
 }

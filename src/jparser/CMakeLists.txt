@@ -24,4 +24,7 @@ target_include_directories(${UNIT_NAME} PUBLIC
 )
 
 # Link with UTF8String
-target_link_libraries(jparser PUBLIC UTF8String::UTF8String)
+target_link_libraries(jparser PUBLIC 
+  UTF8String::UTF8String
+  jtypes
+)
